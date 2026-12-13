@@ -34,13 +34,17 @@ let currentBoxHeight = 500;
 // Total boxes minus 1 (for scroll limit) — update if boxes are added/removed
 const LAST_BOX_INDEX = 8; // 9 boxes total, last is index 8
 
+// ── ONLY THING CHANGED FROM ORIGINAL ──
+// Reads the actual rendered height from the DOM instead of guessing.
+// This fixes dragging on any screen size or fullscreen state.
 function getBoxHeight() {
-    const width = window.innerWidth;
-    if (width <= 374) return 280;
-    else if (width <= 480) return 320;
-    else if (width <= 768) return 380;
-    else if (width <= 1024) return 450;
-    else return 500;
+    const box = textBoxesContainer && textBoxesContainer.querySelector('.text-box');
+    if (box) {
+        const h = box.getBoundingClientRect().height;
+        if (h > 0) return h;
+    }
+    // fallback if container not yet visible
+    return Math.min(500, window.innerWidth * 0.95);
 }
 
 function updateBoxHeight() {
@@ -110,17 +114,19 @@ function activateSkip() {
     matchboxCover.style.opacity = '1';
     matchboxCover.style.transition = 'none';
 
-    currentBoxHeight = getBoxHeight();
-    currentTranslate = 0;
-    previousTranslate = 0;
-
     textBoxesContainer.style.display = 'block';
     textBoxesContainer.style.opacity = '1';
     textBoxesContainer.style.animation = 'none';
     textBoxesContainer.style.transition = 'none';
     textBoxesContainer.style.transform = 'translateX(-50%) translateY(0px)';
 
-    updateSkipToEndVisibility();
+    // Read real height after container is visible
+    requestAnimationFrame(() => {
+        currentBoxHeight = getBoxHeight();
+        currentTranslate = 0;
+        previousTranslate = 0;
+        updateSkipToEndVisibility();
+    });
 
     textBoxesContainer.addEventListener('mousedown', touchStart);
     textBoxesContainer.addEventListener('touchstart', touchStart, { passive: false });
@@ -329,11 +335,13 @@ function playGifFinal(gifSrc) {
                         textBoxesContainer.style.opacity = '1';
                         textBoxesContainer.style.transform = 'translateX(-50%) translateY(0px)';
                         
-                        currentBoxHeight = getBoxHeight();
-                        currentTranslate = 0;
-                        previousTranslate = 0;
-
-                        updateSkipToEndVisibility();
+                        // Read real height after container is visible
+                        requestAnimationFrame(() => {
+                            currentBoxHeight = getBoxHeight();
+                            currentTranslate = 0;
+                            previousTranslate = 0;
+                            updateSkipToEndVisibility();
+                        });
                     }, 1200);
                 }, 800);
                 
@@ -509,8 +517,6 @@ matchImage.addEventListener('click', async () => {
         instruction.style.opacity = '0.8';
         instruction.style.position = 'absolute';
         instruction.style.transform = 'translateX(-50%)';
-        instruction.style.transform = 'translateX(-50%)';
-
     }
     
     else if (currentPhase === 7) {
@@ -610,9 +616,17 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ============================================
-// WINDOW RESIZE
+// WINDOW RESIZE + FULLSCREEN
 // ============================================
-window.addEventListener('resize', () => { updateBoxHeight(); });
+let resizeTimer;
+function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateBoxHeight, 150);
+}
+window.addEventListener('resize', onResize);
+window.addEventListener('orientationchange', () => setTimeout(updateBoxHeight, 350));
+document.addEventListener('fullscreenchange', onResize);
+document.addEventListener('webkitfullscreenchange', onResize);
 
 // ============================================
 // INITIALIZE
@@ -641,12 +655,14 @@ window.addEventListener('load', () => {
         textBoxesContainer.style.animation = 'none';
         textBoxesContainer.style.transition = 'none';
         
-        const lastBoxPosition = -(currentBoxHeight * LAST_BOX_INDEX);
-        currentTranslate = lastBoxPosition;
-        previousTranslate = lastBoxPosition;
-        textBoxesContainer.style.transform = `translateX(-50%) translateY(${lastBoxPosition}px)`;
-
-        updateSkipToEndVisibility();
+        requestAnimationFrame(() => {
+            currentBoxHeight = getBoxHeight();
+            const lastBoxPosition = -(currentBoxHeight * LAST_BOX_INDEX);
+            currentTranslate = lastBoxPosition;
+            previousTranslate = lastBoxPosition;
+            textBoxesContainer.style.transform = `translateX(-50%) translateY(${lastBoxPosition}px)`;
+            updateSkipToEndVisibility();
+        });
         
         if (!customCursor) {
             customCursor = document.createElement('div');

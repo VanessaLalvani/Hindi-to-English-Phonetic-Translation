@@ -5,91 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Between Sound and Meaning</title>
     
-    <!-- Adobe Fonts line REMOVED - using local PPMuseum font instead -->
     <link rel="preload" href="Match/matchboxcover3.PNG" as="image">
-    
     <link rel="stylesheet" href="styles.css">
     
-   <!-- INSTANT HIDE: Check hash before page renders -->
-<script>
-    if (window.location.hash === '#box-11') {
-        document.documentElement.classList.add('skip-to-box-11');
-    }
-</script>
-<style>
-    /* Hide match elements instantly if coming from consonant page */
-    .skip-to-box-11 #matchContainer,
-    .skip-to-box-11 .instruction {
-        display: none !important;
-    }
-    .skip-to-box-11 #blackOverlay {
-        display: none !important;
-    }
-    .skip-to-box-11 #matchboxCover {
-        display: block !important;
-        opacity: 1 !important;
-    }
-    .skip-to-box-11 #textBoxesContainer {
-        display: block !important;
-        opacity: 1 !important;
-        animation: none !important;
-        transition: none !important;
-    }
+    <!-- INSTANT HIDE: Check hash before page renders -->
+    <script>
+        if (window.location.hash === '#box-11') {
+            document.documentElement.classList.add('skip-to-box-11');
+        }
+    </script>
+    <style>
+        /* Hide match elements instantly if coming from consonant page */
+        .skip-to-box-11 #matchContainer,
+        .skip-to-box-11 .instruction {
+            display: none !important;
+        }
+        .skip-to-box-11 #blackOverlay {
+            display: none !important;
+        }
+        .skip-to-box-11 #matchboxCover {
+            display: block !important;
+            opacity: 1 !important;
+        }
+        .skip-to-box-11 #textBoxesContainer {
+            display: block !important;
+            opacity: 1 !important;
+            animation: none !important;
+            transition: none !important;
+        }
 
-    /* Skip to end button - same style as #skipBtn */
-    #skipToEndBtn {
-        position: fixed;
-        bottom: 28px;
-        right: 28px;
-        z-index: 10001;
-        font-family: "PPMuseum", sans-serif;
-        font-weight: 400;
-        font-style: italic;
-        font-size: 15px;
-        color: #e3e2c6;
-        background: transparent;
-        border: 1px solid rgba(227, 226, 198, 0.35);
-        border-radius: 6px;
-        padding: 9px 18px;
-        letter-spacing: 0.5px;
-        cursor: pointer;
-        opacity: 0.6;
-        transition: opacity 0.3s ease, border-color 0.3s ease;
-        display: none; /* hidden until text boxes appear */
-    }
+        /* Skip to end button */
+        #skipToEndBtn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 10001;
+            font-family: "PPMuseum", sans-serif;
+            font-weight: 400;
+            font-style: italic;
+            font-size: 15px;
+            color: #e3e2c6;
+            background: transparent;
+            border: 1px solid rgba(227, 226, 198, 0.35);
+            border-radius: 6px;
+            padding: 9px 18px;
+            letter-spacing: 0.5px;
+            cursor: none !important;
+            opacity: 0.6;
+            transition: opacity 0.3s ease, border-color 0.3s ease;
+            display: none;
+        }
+        #skipToEndBtn:hover {
+            opacity: 1;
+            border-color: rgba(227, 226, 198, 0.75);
+        }
+        body.spotlight-active #skipToEndBtn {
+            display: block;
+        }
+        body.spotlight-active.on-last-box #skipToEndBtn {
+            display: none;
+        }
 
-    #skipToEndBtn:hover {
-        opacity: 1;
-        border-color: rgba(227, 226, 198, 0.75);
-    }
-
-    /* Show when text boxes are active */
-    body.spotlight-active #skipToEndBtn {
-        display: block;
-    }
-
-    /* Hide once on the last box */
-    body.spotlight-active.on-last-box #skipToEndBtn {
-        display: none;
-    }
-
-    /* Responsive sizing to match #skipBtn breakpoints */
-    @media (max-width: 1024px) and (min-width: 769px) {
-        #skipToEndBtn { bottom: 22px; right: 22px; font-size: 14px; padding: 8px 16px; }
-    }
-    @media (max-width: 768px) and (min-width: 481px) {
-        #skipToEndBtn { bottom: 18px; right: 18px; font-size: 13px; padding: 7px 14px; }
-    }
-    @media (max-width: 480px) {
-        #skipToEndBtn { bottom: 16px; right: 16px; font-size: 12px; padding: 7px 13px; }
-    }
-    @media (max-width: 374px) {
-        #skipToEndBtn { bottom: 14px; right: 14px; font-size: 11px; padding: 6px 12px; }
-    }
-    @media (max-height: 500px) and (orientation: landscape) {
-        #skipToEndBtn { bottom: 12px; right: 12px; font-size: 11px; padding: 6px 12px; }
-    }
-</style>
+        @media (max-width: 1024px) and (min-width: 769px) {
+            #skipToEndBtn { bottom: 22px; right: 22px; font-size: 14px; padding: 8px 16px; }
+        }
+        @media (max-width: 768px) and (min-width: 481px) {
+            #skipToEndBtn { bottom: 18px; right: 18px; font-size: 13px; padding: 7px 14px; }
+        }
+        @media (max-width: 480px) {
+            #skipToEndBtn { bottom: 16px; right: 16px; font-size: 12px; padding: 7px 13px; }
+        }
+        @media (max-width: 374px) {
+            #skipToEndBtn { bottom: 14px; right: 14px; font-size: 11px; padding: 6px 12px; }
+        }
+        @media (max-height: 500px) and (orientation: landscape) {
+            #skipToEndBtn { bottom: 12px; right: 12px; font-size: 11px; padding: 6px 12px; }
+        }
+    </style>
 </head>
 <body>
     <div id="blackOverlay"></div>
@@ -136,7 +128,7 @@
             <ul>Using audio cues, examples and labels, the website introduces a new style of phonetic learning</ul>
         </div>
         <div class="text-box box-color-8" data-index="7">
-            <p>Each matchbox holds a letter. Each flame reveals a sound. Each strike is an <v>act of reconnection.</p>
+            <p>Each matchbox holds a letter. Each flame reveals a sound. Each strike is an <v>act of reconnection.</v></p>
         </div>
         <div class="text-box box-color-10" data-index="8">
             <div class="button-container">
@@ -150,7 +142,7 @@
     <!-- Click area overlay for sliding boxes -->
     <div id="clickOverlay" style="display: none;"></div>
     
-    <!-- Matchbox cover that appears with blue background -->
+    <!-- Matchbox cover -->
     <img id="matchboxCover" src="Match/matchboxcover3.PNG" alt="matchbox cover" class="match-img clickable-cover" style="display: none; position: fixed; z-index: 2;">
     
     <div id="matchContainer" class="active">
@@ -160,7 +152,6 @@
         <img id="matchGif" class="match-img" style="display: none;">
     </div>
 
-    <!-- Audio elements for sound effects -->
     <audio id="openboxAudio" src="Match/openbox.mp3" preload="auto"></audio>
     <audio id="takematchoutAudio" src="Match/takematchout.mp3" preload="auto"></audio>
     <audio id="matchstickAudio" src="Match/matchstick.mp3" preload="auto"></audio>
