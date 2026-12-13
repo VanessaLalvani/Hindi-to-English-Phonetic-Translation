@@ -218,10 +218,13 @@ body {
     font-size: 24px;
     line-height: 1.6;
     color: #f5f3ed;
-    font-weight: 500;
+    font-family: "PPMuseum", sans-serif;
+    font-weight: 800;
 }
 
 .body-text em {
+    font-family: "PPMuseum", sans-serif;
+    font-weight: 1000;
     color: #F9B234;
     font-style: italic;
 }
@@ -292,11 +295,6 @@ body {
     border: 3px solid #1a1a1a;
     font-family: "PPMuseum", sans-serif;
     transition: transform 0.2s ease;
-    cursor: url('Match/cursormatch2.png') 64 64, pointer !important;
-}
-
-.badge:hover {
-    transform: scale(1.04);
     cursor: url('Match/cursormatch2.png') 64 64, pointer !important;
 }
 
